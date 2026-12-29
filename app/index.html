@@ -1,0 +1,102 @@
+<div id="roost" class="roost-app" data-mode="welcome">
+  <header class="topbar">
+    <a class="brand" href="#roost-title" aria-label="Roost"><span data-icon="bat"></span><span>ROOST</span><span class="brand-camera" data-icon="camera"></span></a>
+    <nav class="top-actions" aria-label="Game tools">
+      <a class="quiet" href="#probe-lab">Probe experiment</a>
+      <button id="replay-lesson" class="quiet" type="button"><span data-icon="replay"></span><span>Replay tutorial</span></button>
+      <button id="motion-toggle" class="quiet" type="button" aria-pressed="false">Pause motion</button>
+      <button id="help-toggle" class="help-button" type="button" aria-expanded="false" aria-controls="help-panel" aria-keyshortcuts="H">?<span class="sr-only"> Help and rules</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome" aria-labelledby="roost-title">
+      <div id="hero-art" class="hero-art"></div>
+      <div class="welcome-copy">
+        <p class="eyebrow">A little curiosity. A little light.</p>
+        <h1 id="roost-title" tabindex="-1">Find every bat.<br><span>Let curiosity lead.</span></h1>
+        <p class="welcome-description">Read the cave’s clues. Photograph as many bats as you can, with a little quantum light.</p>
+        <div class="welcome-actions"><button id="learn-button" class="primary" type="button">Learn by playing <span data-icon="arrow"></span></button><button id="welcome-skip" class="text-button" type="button">Skip tutorial — play</button></div>
+        <p class="small muted">Five small steps. Learn each move by trying it.</p>
+      </div>
+    </section>
+
+    <aside id="help-panel" class="help-panel card" hidden aria-labelledby="help-title">
+      <div class="section-heading"><h2 id="help-title" tabindex="-1">A field guide to Roost</h2><button id="help-close" type="button" class="quiet">Close ×</button></div>
+      <div class="help-columns"><section><h3>Your goal</h3><p>Find every bat and photograph as many as you can. A bat is found when it is photographed or woken. Find them all with at least one heart left to win.</p><p>You lose with no hearts, or with no battery while bats remain. A wake costs one heart. Even waking the last bat with your last heart is a loss.</p></section>
+      <section><h3>Read, mark, probe</h3><p>A number counts bats in the eight neighbouring cells, including diagonals. Found bats still count. A zero opens its safe neighbours.</p><p>A flag is a free note, not proof. Select an unexplored cell, choose depth, then fire. Depth N spends N battery. Deeper probes lower wake risk if a bat is present.</p></section>
+      <section><h3>Keyboard controls</h3><p>Arrows or W A S D move the selection. In the lesson, Enter inspects a clue before firing is introduced.</p><p>M marks. 1–9 set depth, 0 sets 10, −/+ reach 12. Enter or Space fires. H opens help; Escape closes it. Any non-Tab key skips probe animation. R retries and N starts a new cave after a round ends.</p></section></div>
+    </aside>
+
+    <section class="play-card card" aria-labelledby="cave-title">
+      <div class="section-heading cave-heading"><div><p id="mode-label" class="eyebrow">YOUR FIRST STEPS</p><h2 id="cave-title" tabindex="-1">Practice cave</h2></div><div class="cave-heading-actions"><span id="practice-badge" class="pill">2 bats · Separate practice</span><button id="practice-skip" class="text-button" type="button">Skip tutorial — play</button><button id="code-toggle" class="quiet code-chip" type="button" hidden aria-controls="code-panel" aria-expanded="false">Cave <span id="cave-code"></span> <span aria-hidden="true">↗</span></button></div></div>
+
+      <form id="code-panel" class="code-panel" hidden><label for="code-input">Replay a cave code</label><div class="code-input-row"><input id="code-input" name="cave" type="text" maxlength="8" pattern="[0-9a-fA-F]{8}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-note" placeholder="0135288f"><button id="load-code" class="secondary" type="submit">Start this cave</button></div><p id="code-note" class="small muted">Eight hexadecimal characters. Starts a fresh round; the same code and moves reproduce the same outcomes.</p><p id="code-error" class="small error" role="status"></p></form>
+      <div id="pending-code-panel" class="code-panel" hidden><p id="pending-code-text"></p><div class="button-row"><button id="accept-code" class="secondary" type="button">Start this cave</button><button id="keep-cave" class="quiet" type="button">Keep current cave</button></div></div>
+
+      <section id="lesson-coach" class="lesson-coach" aria-labelledby="lesson-title">
+        <ol id="lesson-progress" class="lesson-progress" aria-label="Tutorial progress"><li id="step-0"><span>1</span> Read</li><li id="step-1"><span>2</span> Mark</li><li id="step-2"><span>3</span> Depth</li><li id="step-3"><span>4</span> Fire</li><li id="step-4"><span>5</span> Your turn</li></ol>
+        <div class="coach-body"><div><p id="lesson-counter" class="eyebrow">STEP 1 OF 5</p><h3 id="lesson-title" tabindex="-1">Read a clue.</h3><p id="lesson-instruction"></p></div><button id="start-cave" class="primary" type="button" hidden>Start a new cave <span data-icon="arrow"></span></button></div>
+      </section>
+
+      <dl id="resources" class="resources" aria-label="Round resources">
+        <div><dt><span data-icon="battery"></span>Battery</dt><dd id="battery-value">60 / 60</dd></div>
+        <div><dt><span data-icon="heart"></span>Hearts</dt><dd id="hearts-value">3 / 3</dd></div>
+        <div><dt><span data-icon="camera"></span>Photos</dt><dd id="photos-value">0 / 2</dd></div>
+        <div><dt><span data-icon="bat"></span>Bats left</dt><dd id="bats-value">2</dd></div>
+      </dl>
+
+      <div class="workbench">
+        <div class="cave-area">
+          <p id="grid-description" class="sr-only">Use arrow keys or W A S D to select cells. The numbers count neighbouring bats, including diagonals.</p>
+          <div id="grid" class="cave-grid" role="group" aria-label="Practice cave cells" aria-describedby="grid-description"></div>
+          <p id="clue-caption" class="clue-caption"><span class="clue-dot" aria-hidden="true"></span><span id="clue-caption-text">Tap B2 to explore its eight neighbours.</span></p>
+          <ul class="board-legend" aria-label="Cell key"><li><span class="legend-tile unexplored"></span>Unexplored</li><li><span class="legend-tile open">1</span>Clue</li><li><span class="legend-icon" data-icon="flag"></span>Your mark</li><li><span class="legend-icon" data-icon="camera"></span>Photo</li><li><span class="legend-icon wake-icon" data-icon="wake"></span>Woken</li></ul>
+          <div id="outcome" class="outcome" role="status" aria-live="polite" aria-atomic="true"><span id="outcome-art"></span><div><p id="outcome-text">Your practice cave is ready.</p><p id="outcome-change" class="small muted"></p></div></div>
+        </div>
+
+        <aside id="control-panel" class="control-panel" aria-label="Choose your probe">
+          <div class="selection-row"><h3 id="selection-title">Selected B2</h3><span id="selection-kind" class="pill">Clue</span></div>
+          <div id="inspect-tip" class="inspect-tip"><span class="big-clue" aria-hidden="true">1</span><p id="inspect-tip-text">A clue tells you how many of its neighbours hold bats.</p></div>
+          <div id="mark-section"><button id="mark-button" class="mark-button" type="button" aria-describedby="mark-hint" aria-keyshortcuts="M"><span data-icon="flag"></span><span id="mark-label">Mark B2</span></button><p id="mark-hint" class="small muted">A free note, not proof.</p></div>
+
+          <div id="depth-section" class="depth-section"><div class="depth-heading"><label for="depth-slider">Probe depth</label><output id="depth-value" for="depth-slider">1</output></div><div class="depth-controls"><button id="depth-down" class="step-button" type="button" aria-label="Decrease probe depth" aria-keyshortcuts="-">−</button><input id="depth-slider" type="range" min="1" max="12" step="1" value="1" aria-describedby="depth-note"><button id="depth-up" class="step-button" type="button" aria-label="Increase probe depth" aria-keyshortcuts="+">+</button></div><div class="slider-labels" aria-hidden="true"><span>1 cycle</span><span>12 cycles</span></div><p id="depth-note" class="small muted">More cycles cost more, but lower wake risk.</p><p class="cost-label">Cost <strong id="cost-value">1 battery</strong></p>
+            <div class="odds"><h4>If a bat is here</h4><div class="odds-bar" aria-hidden="true"><span id="photo-bar"></span><span id="wake-bar"></span></div><div class="odds-labels"><span><i class="photo-dot"></i><strong id="photo-odds">0%</strong> photo</span><span><i class="wake-dot"></i><strong id="wake-odds">100%</strong> wake</span></div><p class="small">If empty: the cell opens.</p><p class="small muted">These odds do not reveal a bat.</p></div>
+            <div id="depth-comparison" class="depth-comparison" hidden><p class="small"><strong>Compare: if a bat is here</strong></p><p id="compare-shallow" class="small"></p><p id="compare-deep" class="small"></p></div>
+          </div>
+          <div id="fire-section"><button id="fire-button" class="primary fire-button" type="button" aria-describedby="action-hint" aria-keyshortcuts="Enter Space"><span data-icon="camera"></span><span id="fire-label">Fire</span></button><p id="action-hint" class="small action-hint"></p><p class="shortcut-note">Enter to fire · M to mark</p></div>
+
+          <section id="probe-animation" class="probe-animation" hidden aria-label="Simulated photon path replay"><div class="section-heading"><strong id="probe-title">Simulated probe</strong><button id="skip-animation" class="quiet" type="button">Skip animation</button></div><p id="probe-caption" class="small"></p><div class="path-row"><span>Home</span><div class="path-track"><span id="path-home"></span></div><span id="path-home-value"></span></div><div class="path-row"><span>Cell</span><div class="path-track"><span id="path-cell"></span></div><span id="path-cell-value"></span></div><p class="small muted">Simulated photon — a real experiment cannot display this mid-flight.</p></section>
+          <details id="outcome-examples" class="outcome-examples" hidden><summary>Possible outcomes · examples</summary><p class="small"><strong>Photo:</strong> a bat is found, +1 photo, hearts unchanged.</p><p class="small"><strong>Wake:</strong> a bat is found, −1 heart, no photo.</p><p class="small"><strong>Empty:</strong> the cell opens with a clue. A zero opens its safe neighbours too.</p><p class="small muted">These are explanations, not extra probes. Each actual probe spends its chosen depth in battery.</p></details>
+          <button id="lesson-next" class="secondary lesson-continue" type="button" aria-describedby="lesson-instruction" disabled>Use this clue →</button>
+        </aside>
+
+        <section id="result-panel" class="result-panel" hidden aria-labelledby="result-title"><div id="result-art" class="result-art"></div><p class="eyebrow">CAVE COMPLETE</p><h3 id="result-title" tabindex="-1"></h3><p id="result-explanation"></p><dl id="result-stats" class="result-stats"></dl><div class="result-actions"><button id="retry-button" class="primary" type="button" aria-keyshortcuts="R">Try this cave again</button><button id="new-cave-button" class="secondary" type="button" aria-keyshortcuts="N">New cave</button><button id="download-button" class="quiet" type="button">Download round log ↓</button></div><p id="download-status" class="small" role="status"></p><details><summary>What happened in this cave</summary><ol id="result-probes"></ol></details></section>
+      </div>
+      <p id="practice-note" class="practice-note small muted">Practice has its own battery, hearts and outcomes. Your full cave starts fresh.</p>
+    </section>
+
+    <details id="science-details" class="science-details"><summary><span data-icon="sun"></span> Where the quantum part comes in</summary><div class="help-columns"><section><h3>Two paths, one photon</h3><p>The probe models a photon moving between a home path and a cell path. In an empty cell, the photon reaches the far detector and the cell opens.</p><p>A bat represents a perfect absorber. If the photon returns to the home detector, the game awards a photo. If it is absorbed, the bat wakes. These are story metaphors, not literal photography or bat biology.</p></section><section><h3>Why depth matters</h3><p>More cycles use smaller rotations between paths. With a bat present, this can increase the chance of home detection without absorption: the quantum Zeno form of interaction-free measurement.</p><p>The displayed odds come from the ideal model, not from clues or hidden cell contents.</p></section><section><h3>What runs here</h3><p>The game uses ideal browser simulation and seeded pseudo-random outcomes. The separate Qiskit probe experiment uses the selected simulator only after you press its Run button. The same cave code and sequence of moves reproduce the same outcomes.</p><p>A reload clears your round. Keep its cave code and download the round log after it ends.</p><p>Sources are listed in CREDITS.md.</p></section></div></details>
+    <section id="probe-lab" class="card probe-lab" aria-labelledby="lab-title">
+      <p class="eyebrow">TRY THE QUANTUM MODEL</p>
+      <h2 id="lab-title">Qiskit probe experiment</h2>
+      <p>Run an empty-cell probe and a bat-present probe in one circuit on a Qiskit simulator. Compare their results with ideal odds and an incoherent hopping model. Coherence changes the empty-cell prediction; the bat-present classical survival model agrees with the ideal photo odds. This experiment does not change your cave or game outcomes.</p>
+      <div class="lab-controls">
+        <label for="lab-depth">Probe depth <select id="lab-depth"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label>
+        <label for="lab-shots">Shots <select id="lab-shots"><option value="128">128</option><option value="512" selected>512</option><option value="1024">1024</option></select></label>
+        <button id="lab-run" class="primary" type="button">Run probe experiment</button>
+        <button id="lab-collect" class="quiet" type="button" disabled>Check existing job</button>
+        <button id="lab-download" class="quiet" type="button" disabled>Download experiment</button>
+      </div>
+      <p id="lab-status" role="status" aria-live="polite">No backend experiment has run.</p>
+      <p class="small muted">Each page load runs one experiment. Reload the page to start another one. On Qollab, use Stop and then Run.</p>
+      <div id="lab-output" hidden>
+        <p id="lab-execution" class="small"></p><p id="lab-summary" class="small"></p>
+        <div class="lab-table-wrap"><table class="lab-table"><caption>Backend results and model probabilities</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Returned fraction</th><th scope="col">Ideal Qiskit</th><th scope="col">Incoherent model</th><th scope="col">95% interval</th></tr></thead><tbody id="lab-results"></tbody></table></div>
+      </div>
+      <p class="small muted">The circuit uses path and recording qubits to model a perfect absorber, not a physical photon experiment. Intervals describe BasicSimulator sampling only; other backends show descriptive fractions. This is an educational comparison, not quantum advantage.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>Roost · UI <span id="ui-version">2.0.0</span></span><span>Ideal browser simulation · Seeded outcomes</span><span>Read the cave. Choose your light.</span></footer>
+  <p id="startup-error" class="error" role="alert" hidden></p>
+</div>

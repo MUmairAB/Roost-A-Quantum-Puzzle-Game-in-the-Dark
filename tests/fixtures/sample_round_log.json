@@ -1,0 +1,453 @@
+{
+  "schema": "roost-round-log",
+  "schema_version": 1,
+  "game_version": "0.1.0",
+  "seed": 20261007,
+  "cave_code": "0135288f",
+  "config": {
+    "width": 6,
+    "height": 6,
+    "bats": 6,
+    "battery": 60,
+    "hearts": 3,
+    "max_depth": 12
+  },
+  "rng": {
+    "algorithm": "PCG32 XSH-RR, 64-bit state",
+    "board_stream": 1,
+    "probe_stream": 2,
+    "bounded": "rejection threshold (2^32 - n) mod n",
+    "outcome_selection": "u = draw_uint32 / 2^32; first outcome in the fixed order whose cumulative probability exceeds u"
+  },
+  "probe_model": {
+    "label": "simulated ideal amplitudes",
+    "step_angle": "pi / (2 * depth)",
+    "outcome_order": "crossed, home, wake_1 ... wake_depth"
+  },
+  "bat_cells": [
+    13,
+    16,
+    18,
+    22,
+    23,
+    30
+  ],
+  "start_cell": 4,
+  "actions": [
+    {
+      "type": "probe",
+      "cell": 12,
+      "depth": 1,
+      "battery_before": 60,
+      "draw_uint32": 576528598,
+      "occupied": false,
+      "outcome": "crossed",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 1
+        },
+        {
+          "outcome": "home",
+          "probability": 3.749399456654644e-33
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 14,
+      "depth": 1,
+      "battery_before": 59,
+      "draw_uint32": 2198916745,
+      "occupied": false,
+      "outcome": "crossed",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 1
+        },
+        {
+          "outcome": "home",
+          "probability": 3.749399456654644e-33
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 15,
+      "depth": 1,
+      "battery_before": 58,
+      "draw_uint32": 2621851922,
+      "occupied": false,
+      "outcome": "crossed",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 1
+        },
+        {
+          "outcome": "home",
+          "probability": 3.749399456654644e-33
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 17,
+      "depth": 1,
+      "battery_before": 57,
+      "draw_uint32": 344528692,
+      "occupied": false,
+      "outcome": "crossed",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 1
+        },
+        {
+          "outcome": "home",
+          "probability": 3.749399456654644e-33
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 13,
+      "depth": 8,
+      "battery_before": 56,
+      "draw_uint32": 2144419995,
+      "occupied": true,
+      "outcome": "home",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 16,
+      "depth": 8,
+      "battery_before": 48,
+      "draw_uint32": 3593108951,
+      "occupied": true,
+      "outcome": "wake_3",
+      "wake_cycle": 3,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 18,
+      "depth": 8,
+      "battery_before": 40,
+      "draw_uint32": 1948295957,
+      "occupied": true,
+      "outcome": "home",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 22,
+      "depth": 8,
+      "battery_before": 32,
+      "draw_uint32": 1952526950,
+      "occupied": true,
+      "outcome": "home",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 23,
+      "depth": 8,
+      "battery_before": 24,
+      "draw_uint32": 812706933,
+      "occupied": true,
+      "outcome": "home",
+      "wake_cycle": null,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "cell": 30,
+      "depth": 8,
+      "battery_before": 16,
+      "draw_uint32": 4172667127,
+      "occupied": true,
+      "outcome": "wake_8",
+      "wake_cycle": 8,
+      "distribution": [
+        {
+          "outcome": "crossed",
+          "probability": 0
+        },
+        {
+          "outcome": "home",
+          "probability": 0.7331334405473232
+        },
+        {
+          "outcome": "wake_1",
+          "probability": 0.03806023374435662
+        },
+        {
+          "outcome": "wake_2",
+          "probability": 0.036611652351681546
+        },
+        {
+          "outcome": "wake_3",
+          "probability": 0.03521820430540942
+        },
+        {
+          "outcome": "wake_4",
+          "probability": 0.03387779121748903
+        },
+        {
+          "outcome": "wake_5",
+          "probability": 0.032588394565008894
+        },
+        {
+          "outcome": "wake_6",
+          "probability": 0.03134807265051133
+        },
+        {
+          "outcome": "wake_7",
+          "probability": 0.030154957677997796
+        },
+        {
+          "outcome": "wake_8",
+          "probability": 0.02900725294022202
+        }
+      ]
+    }
+  ],
+  "result": {
+    "status": "won",
+    "photos": 4,
+    "hearts": 1,
+    "battery": 8,
+    "woken": 2
+  }
+}
